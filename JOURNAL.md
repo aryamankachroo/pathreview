@@ -22,3 +22,17 @@ The US phone regex in `safety/pii_scrubber.py` redacts dashed numbers like `555-
 - Does not require LLM keys, Docker-only debugging, or frontend work beyond confirming local setup.
 - I can reproduce the bug with the issue’s snippet and the related tests in `tests/unit/test_pii_scrubber.py`.
 - Note: many classmates have also claimed this issue; I’ll still pursue a correct fix on my fork for the Week 7 deliverable.
+
+## Week 8 – Reproduction & solution planning
+
+**Reproduction commit link:** https://github.com/aryamankachroo/pathreview/commit/2a23329
+
+**Reproduction summary:**
+I ran `scripts/reproduce_issue_146.py` and the four phone-related tests in `tests/unit/test_pii_scrubber.py`. For `(555) 123-4567`, `scrub()` returns the text unchanged and `detect()` returns `[]`, while `555-123-4567` in the same sentence is redacted — matching the behavior described in issue #146.
+
+**PLAN.md link:** https://github.com/aryamankachroo/pathreview/blob/fix/146-parenthesized-us-phone-numbers/PLAN.md
+
+**Walkthrough video (recommended):** _not recorded_
+
+**Blockers or open questions:**
+None — the root cause is the `\b` anchor on `phone_us`; next step is updating the regex in Week 9.
