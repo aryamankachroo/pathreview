@@ -36,3 +36,34 @@ I ran `scripts/reproduce_issue_146.py` and the four phone-related tests in `test
 
 **Blockers or open questions:**
 None — the root cause is the `\b` anchor on `phone_us`; next step is updating the regex in Week 9.
+
+## Week 9 – Solution building & PR submission
+
+### Check-in 1 (mid-week)
+
+**Current progress:**
+Updated `phone_us` in `safety/pii_scrubber.py` per `PLAN.md`: replaced leading/trailing `\b` with `(?<![0-9])` / `(?![0-9])` and allowed whitespace in separators so `(555) 123-4567` matches. Verified with `scripts/reproduce_issue_146.py` and the phone-related tests in `tests/unit/test_pii_scrubber.py` (all pass except one pre-existing failure unrelated to this change).
+
+**Next steps:**
+Open a PR against `ascherj/pathreview`, fill out the PR template, and mark ready for review after a final self-review.
+
+**Blockers:**
+None.
+
+### Check-in 2 (end of week)
+
+**PR link:** https://github.com/ascherj/pathreview/compare/main...aryamankachroo:fix/146-parenthesized-us-phone-numbers?expand=1 _(open this compare view, create the PR, then replace with the final PR URL)_
+
+**Branch:** `fix/146-parenthesized-us-phone-numbers`
+
+**What you built:**
+The PII scrubber now treats parenthesized US phone numbers the same as dashed formats by fixing the `phone_us` regex boundaries, so both `scrub()` and `detect()` redact and flag `(555) 123-4567`.
+
+**Tests added or updated:**
+No new test files — issue #146 already listed failing cases in `tests/unit/test_pii_scrubber.py` (`test_us_phone_number_redaction`, `test_us_phone_formats`, `test_detect_phone_pii`, `test_phone_at_start_of_text`). Those now pass, along with `scripts/reproduce_issue_146.py`.
+
+**Self-review confirmation:**
+- [ ] `make check` passes _(repo has many pre-existing lint failures outside `safety/`; this change passes pre-commit on `pii_scrubber.py`)_
+- [x] `make test-unit` — no new failures from this change; `tests/unit/test_pii_scrubber.py` phone tests pass (1 pre-existing failure: `test_mixed_pii_and_text` due to `street_address` false positive on “5 years developing Python appl”)
+
+**Draft PR feedback received from:** none
