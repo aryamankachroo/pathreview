@@ -67,3 +67,32 @@ No new test files — issue #146 already listed failing cases in `tests/unit/tes
 - [x] `make test-unit` — no new failures from this change; `tests/unit/test_pii_scrubber.py` phone tests pass (1 pre-existing failure: `test_mixed_pii_and_text` due to `street_address` false positive on “5 years developing Python appl”)
 
 **Draft PR feedback received from:** none
+
+## Week 10 – Iteration & reflection
+
+### Reviewer feedback
+
+**Feedback received:** [ ] Yes  [x] No – still awaiting review
+
+**Summary of feedback:**
+No maintainer or peer review comments were received on this PR during the Summer 2026 term. Per the Su26 course note, formal reviewer feedback is not part of this cohort’s workflow.
+
+**How you responded:**
+N/A — no feedback to address. The fix remains on branch `fix/146-parenthesized-us-phone-numbers` with passing phone-related unit tests and a working reproduction script.
+
+### Reflection
+
+**What was harder than you expected?**
+Getting the local environment running was trickier than the bug itself. Docker wasn’t Docker Desktop — it was Colima — and an old Redis container from another project was blocking port 6379. Once services were up, the regex fix was small, but understanding *why* `\b` failed before `(` took careful debugging with the reproduction script and failing tests.
+
+**What did you learn about working in a large codebase?**
+Real repos come with pre-existing failures, conventions, and tooling you didn’t choose. `make test-unit` and `make check` fail in places unrelated to your change, so you have to scope your verification to the files you touched and document what was already broken. Reading existing tests (`tests/unit/test_pii_scrubber.py`) was the fastest way to understand expected behavior — better than guessing from the issue title alone.
+
+**How did AI tools help — and where did they fall short?**
+AI was most useful for setup (`make setup`, Docker troubleshooting), writing `PLAN.md`, and implementing the regex fix quickly. It fell short when I needed to verify *why* a test still failed (`test_mixed_pii_and_text`) — that turned out to be a pre-existing `street_address` false positive, not my change. I still had to run targeted pytest commands and inspect match output myself to confirm.
+
+**What would you do differently if you started over?**
+Open the PR earlier in Week 9 instead of stopping at the compare link. I spent time looking for a PR on my fork’s Pull Requests tab, but PRs to `ascherj/pathreview` show up on the upstream repo, not on my fork. I’d also run the failing tests before writing the plan so the root cause was confirmed on day one.
+
+**What are you most proud of from this module?**
+Completing the full open-source contribution workflow end to end — fork, setup, issue selection, reproduction, planning, fix, and documentation — on a real production-style Python codebase. The fix itself is one regex, but the process around it (branch naming, conventional commits, pre-commit hooks, journal) is what felt most like real engineering work.
